@@ -5,8 +5,7 @@ from constants import LINE_WIDTH
 class Asteroid(CircleShape):
     def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
-        self.position = x, y
-        self.radius = radius
+
 
 
     def draw(self, screen):
