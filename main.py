@@ -17,6 +17,7 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt: float = 0.0
+    score = 0
 
     # running messages
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -51,13 +52,14 @@ def main():
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Your score is {score}")
                 sys.exit()
         for asteroid in asteroids:
             for shot in shots:
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.split()
+                    score += asteroid.split()
         for drawing in drawable:
             drawing.draw(screen)
 

@@ -20,7 +20,7 @@ class Asteroid(CircleShape):
     def split(self):
         self.kill()
         if self.radius <= ASTEROID_MIN_RADIUS:
-            return
+            return 100
         log_event("asteroid_split")
         old_radius = self.radius
         random_direction = random.uniform(20, 50)
@@ -31,3 +31,4 @@ class Asteroid(CircleShape):
         asteroid2 = Asteroid(self.position.x, self.position.y, new_radius)
         asteroid1.velocity = value1 * 1.2
         asteroid2.velocity = value2 * 1.2
+        return 0
