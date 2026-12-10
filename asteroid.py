@@ -16,6 +16,7 @@ class Asteroid(CircleShape):
 
     def update(self, dt):
         self.position += self.velocity * dt
+        self.is_off_bounds()
 
     def split(self):
         self.kill()
@@ -32,3 +33,10 @@ class Asteroid(CircleShape):
         asteroid1.velocity = value1 * 1.2
         asteroid2.velocity = value2 * 1.2
         return 0
+
+    def is_off_bounds(self):
+        if self.position.x > (SCREEN_WIDTH + ASTEROID_MAX_RADIUS) or self.position.x < (0 - ASTEROID_MAX_RADIUS):
+            self.kill()
+        if self.position.y > (SCREEN_HEIGHT + ASTEROID_MAX_RADIUS) or self.position.y < (0 - ASTEROID_MAX_RADIUS):
+            self.kill()
+        
