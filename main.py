@@ -60,6 +60,7 @@ def main():
                     log_event("asteroid_shot")
                     shot.kill()
                     score += asteroid.split()
+                    break
         for drawing in drawable:
             drawing.draw(screen)
 
