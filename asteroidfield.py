@@ -48,6 +48,7 @@ class AsteroidField(pygame.sprite.Sprite):
         self.spawn_timer += dt
         if self.spawn_timer > ASTEROID_SPAWN_RATE_SECONDS:
             self.spawn_timer = 0
+            self.is_off_bounds()
 
             # spawn a new asteroid at a random edge
             edge = random.choice(self.edges)
@@ -57,3 +58,9 @@ class AsteroidField(pygame.sprite.Sprite):
             position = edge[1](random.uniform(0, 1))
             kind = random.randint(1, ASTEROID_KINDS)
             self.spawn(ASTEROID_MIN_RADIUS * kind, position, velocity)
+
+    def is_off_bounds(self):
+        if self.position.x > (SCREEN_WIDTH + ASTEROID_MAX_RADIUS) or self.position.x < (0 - ASTEROID_MAX_RADIUS):
+            self.kill()
+        if self.position.y > (SCREEN_HEIGHT + ASTEROID_MAX_RADIUS) or self.position.y < (0 - ASTEROID_MAX_RADIUS):
+            self.kill()
