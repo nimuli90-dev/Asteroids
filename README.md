@@ -1,6 +1,6 @@
 # Asteroids!!
 
-![Asteroids gameplay](assets/asteroids-gameplay.gif)
+![Asteroids gameplay](assets/asteroids-gameplay.gif.gif)
 
 # Why?
 
