@@ -7,7 +7,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from logger import log_event
 from shot import Shot
-
+from highscore import check_highscore
 
 
 
@@ -52,7 +52,7 @@ def main():
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
-                print(f"Your score is {score}")
+                check_highscore(score)
                 sys.exit()
         for asteroid in asteroids:
             for shot in shots:
